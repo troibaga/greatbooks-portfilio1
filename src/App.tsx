@@ -1,0 +1,455 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+const analyses = [
+  {
+    title: 'Voice Out of the Whirlwind (Job 38)',
+    author: 'The Book of Job',
+    lens: 'Philosophical',
+    image: 'whirlwind.jpg',
+    analysis: 'Job 38 reminds me that people cannot understand or control everything in the world. As a Computer Science student, I know that even advanced software and AI are small compared with the forces of nature. This story teaches me to stay humble and to build technology that serves people and respects the world around us.',
+  },
+  {
+    title: 'The Panchatantra',
+    author: 'Traditionally attributed to Vishnu Sharma',
+    lens: 'Practical and moral',
+    image: 'panchatantra.jpg',
+    analysis: 'The fables show how clever thinking and understanding others can help solve problems. In software engineering, writing code is only one part of the work. We also need to understand people, think through choices, and consider the results of our decisions. The stories show that a thoughtful plan can be better than using force.',
+  },
+  {
+    title: 'The Ramayana',
+    author: 'Traditionally attributed to Valmiki',
+    lens: 'Moral and ethical',
+    image: 'ramayana.jpg',
+    analysis: 'The Ramayana shows the importance of duty, honesty, respect, and good character. Rama tries to follow his responsibilities, while the conflict with Ravana shows how selfish choices can cause harm. As a future developer, I may build tools that affect many people. This story reminds me to act responsibly and think about how my choices affect others.',
+  },
+  {
+    title: 'The Mahabharata',
+    author: 'Traditionally attributed to Vyasa',
+    lens: 'Moral and social',
+    image: 'mahabharat.jpg',
+    analysis: 'The Mahabharata shows that conflicts are not always simple, and people can face difficult choices. This reminds me of technology questions about privacy, unfair AI, and design trade-offs. A choice can help some people and harm others. The story encourages me to think carefully about different viewpoints and possible results instead of seeing every problem as simply right or wrong.',
+  },
+  {
+    title: 'The Iliad',
+    author: 'Homer',
+    lens: 'Character and psychological',
+    image: 'iliad.jpg',
+    analysis: 'Achilles shows how pride and quick reactions can hurt both a person and their team. In software work, skill alone is not enough. Teams also need clear communication, cooperation, and shared goals. The story reminds me to control my emotions, listen to others, and work with my team.',
+  },
+  {
+    title: 'The Odyssey',
+    author: 'Homer',
+    lens: 'Adventure and character',
+    image: 'odyssey.jpg',
+    analysis: 'Odysseus faces many problems but keeps trying to return home. His journey reminds me of debugging a difficult system: progress takes patience, flexible thinking, and learning from mistakes. When problems come up, I should keep working toward my goal and change my approach when needed.',
+  },
+  {
+    title: 'The Song of Roland',
+    author: 'Anonymous',
+    lens: 'Moral and historical',
+    image: 'roland.jpg',
+    analysis: 'Roland values loyalty and honor, but his pride keeps him from asking for help soon enough. In technology, ignoring warnings or trying to solve everything alone can lead to serious failure. The story teaches me that asking for help and telling the team about a problem are signs of responsibility, not weakness.',
+  },
+  {
+    title: 'The Tale of Genji',
+    author: 'Murasaki Shikibu',
+    lens: 'Psychological and cultural',
+    image: 'genji.jpg',
+    analysis: 'The Tale of Genji explores feelings, relationships, and how life changes over time. It reminds me that people are more than numbers or data. When designing technology, I should care about how people feel and make sure that their experiences and needs remain important.',
+  },
+  {
+    title: 'Les Misérables',
+    author: 'Victor Hugo',
+    lens: 'Social and moral',
+    image: 'miserables.webp',
+    analysis: 'Jean Valjean’s story shows how compassion can help a person change, while Javert follows rules without considering the situation. Technology can also cause harm when it applies rules without understanding people’s needs. This story reminds me to value fairness, context, and human dignity when creating systems.',
+  },
+  {
+    title: 'Psalm 91',
+    author: 'The Book of Psalms',
+    lens: 'Religious and thematic',
+    analysis: 'Psalm 91 speaks of finding shelter and strength during danger. For me, it is a reminder to build strong foundations and stay steady when things are uncertain. In computer systems, dependable foundations help protect people when problems happen. The psalm also reminds me to face difficult times with hope.',
+  },
+];
+
+const navigation = [
+  { id: 'contents', label: 'Contents' },
+  { id: 'profile', label: 'Profile' },
+  { id: 'analyses', label: 'Analyses' },
+  { id: 'favorite', label: 'Favorite Work' },
+  { id: 'summary', label: 'Summary' },
+  { id: 'reflection', label: 'Reflection' },
+];
+
+const questions = [
+  {
+    question: 'How has your understanding and appreciation of literature changed throughout the course?',
+    answer: 'I now see that stories do more than entertain. They help us understand people, cultures, choices, and the world. I also see how lessons from old stories can connect to life and technology today.',
+  },
+  {
+    question: 'What challenges did you encounter when reading and analyzing literary masterpieces, and how did you overcome them?',
+    answer: 'Some stories had unfamiliar settings, characters, and ideas. I took time to follow the events and think about what each character did and why. Connecting the stories to my life as a Computer Science student also helped me understand them.',
+  },
+  {
+    question: 'Which literary lens or approach influenced your interpretation of literature the most? Why?',
+    answer: 'The moral and ethical lens influenced me the most. It helped me think about right and wrong, responsibility, and the effects of our choices. I saw these ideas clearly in the Ramayana and found that they also connect to making responsible technology.',
+  },
+  {
+    question: 'What important realizations about life, society, culture, or human nature have you gained?',
+    answer: 'I learned that people and problems are not always simple. Pride, fear, and selfishness can cause harm, while empathy, teamwork, and asking for help can make a difference. I also learned that people’s feelings and experiences should not be ignored.',
+  },
+  {
+    question: 'How can you apply the lessons and values learned from Great Books in your personal, academic, or future professional life?',
+    answer: 'I can be honest, responsible, and open to other people’s ideas. In my studies and future work, I can think about how my choices affect users, ask for help when I need it, and design technology that is fair, useful, and respectful of people.',
+  },
+];
+
+const pageIds = [
+  'cover',
+  'contents',
+  'profile',
+  'analyses',
+  ...analyses.map(() => ''),
+  'favorite',
+  'summary',
+  'reflection',
+  'colophon',
+];
+
+const TURN_MS = 900;
+
+type Turn = {
+  sheet: number;
+  forward: boolean;
+  to: number;
+};
+
+function PageHead({ part, title }: { part: string; title: string }) {
+  return <div className="page-head"><span>{part}</span><span>{title}</span></div>;
+}
+
+function OptionalImage({
+  src,
+  alt,
+  placeholder,
+  className,
+}: {
+  src: string;
+  alt: string;
+  placeholder: string;
+  className: string;
+}) {
+  const [available, setAvailable] = useState(true);
+
+  return (
+    <div className={className}>
+      {available
+        ? <img src={src} alt={alt} onError={() => setAvailable(false)} />
+        : placeholder}
+    </div>
+  );
+}
+
+function App() {
+  const hash = window.location.hash.slice(1);
+  const hashPage = hash ? pageIds.indexOf(hash) : -1;
+  const initialPage = hashPage > 0 ? hashPage : 0;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const currentPageRef = useRef(initialPage);
+  const busyRef = useRef(false);
+  const timerRef = useRef<number | undefined>(undefined);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const [currentPage, setCurrentPage] = useState(initialPage);
+  const [turn, setTurn] = useState<Turn | null>(null);
+  const pageCount = pageIds.length;
+  const displayedPage = turn?.to ?? currentPage;
+
+  const scrollToStage = useCallback(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const top = stage.getBoundingClientRect().top;
+    if (top < 60) {
+      window.scrollTo({ top: window.pageYOffset + top - 80, behavior: 'smooth' });
+    }
+  }, []);
+
+  const go = useCallback((to: number) => {
+    const from = currentPageRef.current;
+    if (busyRef.current || to < 0 || to >= pageCount || to === from) return;
+
+    if (Math.abs(to - from) > 1) {
+      currentPageRef.current = to;
+      setCurrentPage(to);
+      setTurn(null);
+      scrollToStage();
+      return;
+    }
+
+    busyRef.current = true;
+    setTurn({ sheet: to > from ? from : to, forward: to > from, to });
+    scrollToStage();
+    timerRef.current = window.setTimeout(() => {
+      currentPageRef.current = to;
+      setCurrentPage(to);
+      setTurn(null);
+      busyRef.current = false;
+      timerRef.current = undefined;
+    }, TURN_MS + 30);
+  }, [pageCount, scrollToStage]);
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+        event.preventDefault();
+        go(currentPageRef.current + 1);
+      } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+        event.preventDefault();
+        go(currentPageRef.current - 1);
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [go]);
+
+  useEffect(() => () => {
+    if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
+  }, []);
+
+  function pageIndex(id: string) {
+    return pageIds.indexOf(id);
+  }
+
+  function turnLink(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    const index = pageIndex(id);
+    if (index >= 0) {
+      event.preventDefault();
+      go(index);
+    }
+  }
+
+  const bookmarkIndex = navigation.reduce((best, item) => {
+    const index = pageIndex(item.id);
+    return index <= displayedPage && index > best ? index : best;
+  }, -1);
+
+  function renderSheet(page: React.ReactNode, index: number, className = '') {
+    const turned = turn?.sheet === index ? turn.forward : index < currentPage;
+    const zIndex = turn?.sheet === index
+      ? pageCount + 5
+      : index < currentPage ? index + 1 : pageCount - index;
+    const id = pageIds[index] || undefined;
+    return (
+      <section
+        className={`sheet${className ? ` ${className}` : ''}${turned ? ' turned' : ''}`}
+        id={id}
+        key={index}
+        style={{ zIndex }}
+      >
+        {page}
+      </section>
+    );
+  }
+
+  return (
+    <>
+      <header className="site">
+        <nav className="menu" aria-label="Main">
+          <a className="brand" href="#cover" onClick={(event) => turnLink(event, 'cover')}>Literary Journey</a>
+          <ul>
+            {navigation.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className={pageIndex(id) === bookmarkIndex ? 'marked' : undefined}
+                  aria-current={pageIndex(id) === bookmarkIndex ? 'page' : undefined}
+                  onClick={(event) => turnLink(event, id)}
+                >
+                  {pageIndex(id) === bookmarkIndex && <span className="bookmark-icon" aria-hidden="true" />}
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <div
+          className="stage"
+          id="stage"
+          ref={stageRef}
+          onTouchStart={(event) => {
+            const touch = event.touches[0];
+            touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+          }}
+          onTouchEnd={(event) => {
+            const start = touchStartRef.current;
+            if (!start) return;
+            const touch = event.changedTouches[0];
+            const dx = touch.clientX - start.x;
+            const dy = touch.clientY - start.y;
+            touchStartRef.current = null;
+            if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+              go(dx < 0 ? currentPageRef.current + 1 : currentPageRef.current - 1);
+            }
+          }}
+        >
+          {renderSheet(
+            <>
+              <p className="kicker">A Great Books Digital Portfolio</p>
+              <h1>My Literary Journey</h1>
+              <p className="subtitle">A record of the masterpieces I read, the lenses I learned, and the person I became in the reading.</p>
+              <p className="ornament">&#10087; &#10087; &#10087;</p>
+              <dl>
+                <dt>Compiled by</dt><dd>SIEGFRED TROY G. BAGASINA</dd>
+                <dt>Course</dt><dd>Great Books</dd>
+                <dt>Year &amp; Section</dt><dd> 4th Year · GEC-GB-NRs</dd>
+              </dl>
+            </>,
+            0,
+            'cover',
+          )}
+          {renderSheet(
+            <>
+              <PageHead part="Contents" title="Great Books" />
+              <ol>
+                {navigation.slice(1).map(({ id, label }, index) => {
+                  const titles = [
+                    'Student Profile',
+                    'Literary Analyses',
+                    'My Favorite Literary Masterpiece',
+                    'Summary of Learning',
+                    'Personal Reflection',
+                  ];
+                  return (
+                    <li key={id}>
+                      <span className="num">{['I.', 'II.', 'III.', 'IV.', 'V.'][index]}</span>
+                      <a href={`#${id}`} onClick={(event) => turnLink(event, id)}>{titles[index]}</a>
+                      <span className="dots" />
+                    </li>
+                  );
+                })}
+              </ol>
+              <p className="folio">i</p>
+            </>,
+            1,
+            'contents',
+          )}
+          {renderSheet(
+            <>
+              <PageHead part="Part I" title="Student Profile" />
+              <h2><span className="chapter-no">Chapter One</span>Student Profile</h2>
+              <OptionalImage
+                src="./img/profile.jpg"
+                alt="Student profile"
+                placeholder="Add profile.jpg to public/img to display your photograph"
+                className="photo-slot"
+              />
+              <h3>Who I Am</h3>
+              <p className="dropcap">Siegfred Troy G. Bagasina. A BS in Computer Science 4th year student at the University of Nueva Caceres.</p>
+              <h3>Reading and Literature in My Life</h3>
+              <div className="placeholder">As a Computer Science student, most of my reading is technical, so literature gives me a different kind of attention. Growing up in Naga City, I have always been surrounded by Bikolano and Filipino culture, and that has shaped how I read. I notice how stories carry the values, beliefs, and history of the people who tell them, and I am especially interested in how visual art and literature reflect a culture’s sense of itself. Those interests have made me curious about the great works in this course, because they are the same kinds of stories that shape how people see the world. Reading them alongside my coding and research has taught me to look for patterns, weigh evidence, and ask what a text is really saying.</div>
+              <h3>What I Expect from Great Books</h3>
+              <div className="placeholder">I expect this course to make me a more careful and patient reader. I hope to see how the great works from different cultures and periods address the same human questions about justice, belief, love, and power, and how much those questions still matter today. Because I work on technology that affects people’s lives, including my senior project on AI-driven flood prediction and evacuation, I want to learn how to think about the human side of a system and how literature helps us imagine the choices people face. I also want to get better at building arguments from evidence in the text, a skill I can use in my technical work and in my studies. By the end of the course, I hope to understand literature as a record of human experience and to read with the same rigor I bring to my code.</div>
+              <p className="folio">1</p>
+            </>,
+            2,
+            '',
+          )}
+          {renderSheet(
+            <>
+              <PageHead part="Part II" title="Literary Analyses" />
+              <h2><span className="chapter-no">Chapter Two</span>Literary Analyses</h2>
+              <p className="lede">Each analysis records the masterpiece, its author, the literary lens applied, and my complete analysis.</p>
+              <p className="folio">2</p>
+            </>,
+            3,
+            '',
+          )}
+          {analyses.map((analysis, index) => renderSheet(
+            <>
+              <p className="entry-no">Analysis {index + 1}</p>
+              <h3>{analysis.title}</h3>
+              <div className="meta"><strong>Author</strong> {analysis.author} &nbsp;·&nbsp; <strong>Lens</strong> {analysis.lens}</div>
+              {analysis.image && (
+                <OptionalImage
+                  src={`/img/${analysis.image}`}
+                  alt={`Illustration for ${analysis.title}`}
+                  placeholder={`Add ${analysis.image} to public/img to display this illustration`}
+                  className="image-slot"
+                />
+              )}
+              <div className="placeholder analysis-text">{analysis.analysis}</div>
+            </>,
+            index + 4,
+            'leaf',
+          ))}
+          {renderSheet(
+            <>
+              <PageHead part="Part III" title="Favorite Masterpiece" />
+              <h2><span className="chapter-no">Chapter Three</span>My Favorite Literary Masterpiece</h2>
+              <div className="placeholder"><strong>The Ramayana</strong> · Traditionally attributed to Valmiki</div>
+              <h3>Overview of the Work</h3>
+              <p className="dropcap">The Ramayana tells the story of Rama, Sita, and their struggle against Ravana. It explores duty, loyalty, courage, and the results of our choices.</p>
+              <h3>Specific Literary Lens</h3>
+              <div className="placeholder">The moral and ethical lens. This lens looks at the choices characters make and asks what is right, responsible, and fair.</div>
+              <h3>Why the Story Made an Impact on Me</h3>
+              <div className="placeholder">The Ramayana taught me that doing the right thing is not always easy, but it is important to stay loyal, responsible, and honest. Rama’s sense of duty and Sita’s faithfulness helped me think about the value of keeping promises and respecting others. The story also reminded me that our choices have consequences, and pride and selfishness can cause problems. True strength is not only physical power; it also means having good character and standing by what is right.</div>
+              <h3>Themes, Characters, and Lessons</h3>
+              <div className="placeholder">Rama’s duty, Sita’s faithfulness, and the conflict with Ravana show the importance of responsibility, respect, and good character. The story teaches me to think about the effects of my actions.</div>
+              <h3>Personal Connection</h3>
+              <div className="placeholder">As a future developer, I may make decisions that affect many people. I want to be honest and responsible, and to use technology in ways that respect others.</div>
+              <p className="folio">3</p>
+            </>,
+            14,
+            '',
+          )}
+          {renderSheet(
+            <>
+              <PageHead part="Part IV" title="Summary of Learning" />
+              <h2><span className="chapter-no">Chapter Four</span>Summary of Learning</h2>
+              <p className="dropcap">Great Books taught me that stories from different cultures can help us understand people and the choices they face. Job 38 reminded me to be humble. The Panchatantra showed the value of clever thinking, while the Ramayana taught me about duty and good character. The Mahabharata showed that hard choices can have many sides. The Iliad and The Song of Roland warned me about pride and refusing help. The Odyssey taught me to keep trying, and The Tale of Genji reminded me to care about people’s feelings. Les Misérables showed the importance of compassion, and Psalm 91 offered a message of hope and strength. These lessons will help me work with others and create technology with care and responsibility.</p>
+              <p className="folio">4</p>
+            </>,
+            15,
+            '',
+          )}
+          {renderSheet(
+            <>
+              <PageHead part="Part V" title="Personal Reflection" />
+              <h2><span className="chapter-no">Chapter Five</span>Personal Reflection</h2>
+              <p className="lede">A reflection on my overall learning journey in Great Books.</p>
+              <ol className="questions">
+                {questions.map(({ question, answer }) => (
+                  <li key={question}><p className="q">{question}</p><div className="placeholder">{answer}</div></li>
+                ))}
+              </ol>
+              <p className="ornament-rule">&#10087;</p>
+              <p className="lede">“The Lord answered Job out of the whirlwind.” — Job 38:1</p>
+              <p className="folio">5</p>
+            </>,
+            16,
+            '',
+          )}
+          {renderSheet(
+            <p>My Literary Journey · A Great Books Digital Portfolio · Siegfred Troy G. Bagasina</p>,
+            17,
+            'colophon-sheet',
+          )}
+        </div>
+
+        <div className="controls">
+          <button id="prevPage" type="button" onClick={() => go(currentPageRef.current - 1)} disabled={displayedPage === 0}>
+            &lsaquo; Previous page
+          </button>
+          <span id="pageInfo" aria-live="polite">{displayedPage + 1} of {pageCount}</span>
+          <button id="nextPage" type="button" onClick={() => go(currentPageRef.current + 1)} disabled={displayedPage === pageCount - 1}>
+            Next page &rsaquo;
+          </button>
+        </div>
+      </main>
+    </>
+  );
+}
+
+export default App;
