@@ -339,16 +339,18 @@ function App() {
             <>
               <PageHead part="Part I" title="Student Profile" />
               <h2><span className="chapter-no">Chapter One</span>Student Profile</h2>
-              <OptionalImage
-                src="./img/profile.jpg"
-                alt="Student profile"
-                placeholder="Add profile.jpg to public/img to display your photograph"
-                className="photo-slot"
-              />
+              <div className="portrait-illustration">
+                <OptionalImage
+                  src="./img/profile.jpg"
+                  alt="Student profile"
+                  placeholder="Add profile.jpg to public/img to display your photograph"
+                  className="photo-slot photo-slot--portrait"
+                />
+              </div>
               <h3>Who I Am</h3>
               <p className="dropcap">Siegfred Troy G. Bagasina. A BS in Computer Science 4th year student at the University of Nueva Caceres.</p>
               <h3>Reading and Literature in My Life</h3>
-              <div className="placeholder">As a Computer Science student, most of my reading is technical, so literature gives me a different kind of attention. Growing up in Naga City, I have always been surrounded by Bikolano and Filipino culture, and that has shaped how I read. I notice how stories carry the values, beliefs, and history of the people who tell them, and I am especially interested in how visual art and literature reflect a culture’s sense of itself. Those interests have made me curious about the great works in this course, because they are the same kinds of stories that shape how people see the world. Reading them alongside my coding and research has taught me to look for patterns, weigh evidence, and ask what a text is really saying.</div>
+              <div className="placeholder profile-reflection">As a Computer Science student, most of my reading is technical, so literature gives me a different kind of attention. Growing up in Naga City, I have always been surrounded by Bikolano and Filipino culture, and that has shaped how I read. I notice how stories carry the values, beliefs, and history of the people who tell them, and I am especially interested in how visual art and literature reflect a culture’s sense of itself. Those interests have made me curious about the great works in this course, because they are the same kinds of stories that shape how people see the world. Reading them alongside my coding and research has taught me to look for patterns, weigh evidence, and ask what a text is really saying.</div>
               <h3>What I Expect from Great Books</h3>
               <div className="placeholder">I expect this course to make me a more careful and patient reader. I hope to see how the great works from different cultures and periods address the same human questions about justice, belief, love, and power, and how much those questions still matter today. Because I work on technology that affects people’s lives, including my senior project on AI-driven flood prediction and evacuation, I want to learn how to think about the human side of a system and how literature helps us imagine the choices people face. I also want to get better at building arguments from evidence in the text, a skill I can use in my technical work and in my studies. By the end of the course, I hope to understand literature as a record of human experience and to read with the same rigor I bring to my code.</div>
               <p className="folio">1</p>
