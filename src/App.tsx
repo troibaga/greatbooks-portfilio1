@@ -109,7 +109,7 @@ const pageIds = [
   'contents',
   'profile',
   'analyses',
-  ...analyses.map(() => ''),
+  ...analyses.map((_, index) => `analysis-${index + 1}`),
   'favorite',
   'summary',
   'reflection',
@@ -366,7 +366,7 @@ function App() {
               <p className="folio">2</p>
             </>,
             3,
-            '',
+            'analysis-page',
           )}
           {analyses.map((analysis, index) => renderSheet(
             <>
@@ -384,7 +384,7 @@ function App() {
               <div className="placeholder analysis-text">{analysis.analysis}</div>
             </>,
             index + 4,
-            'leaf',
+            'leaf analysis-page',
           ))}
           {renderSheet(
             <>
@@ -437,6 +437,34 @@ function App() {
             <p>My Literary Journey · A Great Books Digital Portfolio · Siegfred Troy G. Bagasina</p>,
             17,
             'colophon-sheet',
+          )}
+          {displayedPage >= 3 && displayedPage < 4 + analyses.length && (
+            <nav className="story-bookmarks" aria-label="Story bookmarks">
+              <a
+                href="#analyses"
+                className={displayedPage === 3 ? 'active' : undefined}
+                aria-current={displayedPage === 3 ? 'page' : undefined}
+                onClick={(event) => turnLink(event, 'analyses')}
+              >
+                Intro
+              </a>
+              {analyses.map((analysis, index) => {
+                const id = `analysis-${index + 1}`;
+                const active = displayedPage === index + 4;
+                return (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    className={active ? 'active' : undefined}
+                    aria-current={active ? 'page' : undefined}
+                    title={analysis.title}
+                    onClick={(event) => turnLink(event, id)}
+                  >
+                    {analysis.title}
+                  </a>
+                );
+              })}
+            </nav>
           )}
         </div>
 
