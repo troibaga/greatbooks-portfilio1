@@ -84,23 +84,23 @@ const navigation = [
 const questions = [
   {
     question: 'How has your understanding and appreciation of literature changed throughout the course?',
-    answer: 'I now see that stories do more than entertain. They help us understand people, cultures, choices, and the world. I also see how lessons from old stories can connect to life and technology today.',
+    answer: 'I now see that stories do more than entertain. They help us understand people, cultures, choices, and the world. I also see how lessons from old stories can connect to life and technology today. I have become more willing to look beyond the plot and consider why a story still matters to readers from different backgrounds.',
   },
   {
     question: 'What challenges did you encounter when reading and analyzing literary masterpieces, and how did you overcome them?',
-    answer: 'Some stories had unfamiliar settings, characters, and ideas. I took time to follow the events and think about what each character did and why. Connecting the stories to my life as a Computer Science student also helped me understand them.',
+    answer: 'Some stories had unfamiliar settings, characters, and ideas. I took time to follow the events and think about what each character did and why. Connecting the stories to my life as a Computer Science student also helped me understand them. I learned that pausing to consider a character’s situation can reveal more than judging an action by itself.',
   },
   {
     question: 'Which literary lens or approach influenced your interpretation of literature the most? Why?',
-    answer: 'The moral and ethical lens influenced me the most. It helped me think about right and wrong, responsibility, and the effects of our choices. I saw these ideas clearly in the Ramayana and found that they also connect to making responsible technology.',
+    answer: 'The moral and ethical lens influenced me the most. It helped me think about right and wrong, responsibility, and the effects of our choices. I saw these ideas clearly in the Ramayana and found that they also connect to making responsible technology. This lens also encouraged me to notice how a character’s decisions affect the people around them.',
   },
   {
     question: 'What important realizations about life, society, culture, or human nature have you gained?',
-    answer: 'I learned that people and problems are not always simple. Pride, fear, and selfishness can cause harm, while empathy, teamwork, and asking for help can make a difference. I also learned that people’s feelings and experiences should not be ignored.',
+    answer: 'I learned that people and problems are not always simple. Pride, fear, and selfishness can cause harm, while empathy, teamwork, and asking for help can make a difference. I also learned that people’s feelings and experiences should not be ignored. Understanding someone’s perspective takes patience, especially when their choices are different from what I expect.',
   },
   {
     question: 'How can you apply the lessons and values learned from Great Books in your personal, academic, or future professional life?',
-    answer: 'I can be honest, responsible, and open to other people’s ideas. In my studies and future work, I can think about how my choices affect users, ask for help when I need it, and design technology that is fair, useful, and respectful of people.',
+    answer: 'I can be honest, responsible, and open to other people’s ideas. In my studies and future work, I can think about how my choices affect users, ask for help when I need it, and design technology that is fair, useful, and respectful of people. I can put these values into practice by listening to feedback and considering the needs of different people before deciding on a solution.',
   },
 ];
 
