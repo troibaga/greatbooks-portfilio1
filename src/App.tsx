@@ -348,7 +348,7 @@ function App() {
                 />
               </div>
               <h3>Who I Am</h3>
-              <p className="dropcap">Siegfred Troy G. Bagasina. A BS in Computer Science 4th year student at the University of Nueva Caceres.</p>
+              <p className="dropcap">My name is Siegfred Troy G. Bagasina, and I am a fourth-year BS in Computer Science student at the University of Nueva Caceres. I enjoy gaming, building PCs, and putting together anything that comes with instructions. I also like exploring new things and trying new experiences.</p>
               <h3>Reading and Literature in My Life</h3>
               <div className="placeholder profile-reflection">As a Computer Science student, most of my reading is technical, so literature gives me a different kind of attention. Growing up in Naga City, I have always been surrounded by Bikolano and Filipino culture, and that has shaped how I read. I notice how stories carry the values, beliefs, and history of the people who tell them, and I am especially interested in how visual art and literature reflect a culture’s sense of itself. Those interests have made me curious about the great works in this course, because they are the same kinds of stories that shape how people see the world. Reading them alongside my coding and research has taught me to look for patterns, weigh evidence, and ask what a text is really saying.</div>
               <h3>What I Expect from Great Books</h3>
