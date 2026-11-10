@@ -95,23 +95,23 @@ const navigation = [
 const questions = [
   {
     question: 'How has your understanding and appreciation of literature changed throughout the course?',
-    answer: 'I now see that stories do more than entertain. They help us understand people, cultures, choices, and the world. I also see how lessons from old stories can connect to life and technology today. I have become more willing to look beyond the plot and consider why a story still matters to readers from different backgrounds.',
+    answer: 'I now see that stories do more than entertain. They help us understand people, cultures, choices, and the world. I also see how lessons from old stories can connect to life and technology today. I have become more willing to look beyond the plot and consider why a story still matters to readers from different backgrounds. Before this course, I mostly read things related to programming and tech, so I did not spend much time thinking about what literature can teach. Now I realize that understanding characters and their decisions is actually similar to understanding users and how they think. I also started to appreciate how different cultures express the same ideas about fairness, courage, and responsibility through their stories. It made me more curious about reading more on my own, even outside of school.',
   },
   {
     question: 'What challenges did you encounter when reading and analyzing literary masterpieces, and how did you overcome them?',
-    answer: 'Some stories had unfamiliar settings, characters, and ideas. I took time to follow the events and think about what each character did and why. Connecting the stories to my life as a Computer Science student also helped me understand them. I learned that pausing to consider a character\u2019s situation can reveal more than judging an action by itself.',
+    answer: 'Some stories had unfamiliar settings, characters, and ideas. I took time to follow the events and think about what each character did and why. Connecting the stories to my life as a Computer Science student also helped me understand them. I learned that pausing to consider a character\u2019s situation can reveal more than judging an action by itself. At first, I found it hard to relate to stories set in ancient times or in cultures very different from mine. The language was also difficult sometimes, especially with older texts. What helped me was taking notes and breaking the story into smaller parts so I could focus on one event or character at a time. I also talked with classmates about what we thought certain scenes meant, and hearing their ideas gave me new ways to look at the same story. Over time, I got more comfortable with not understanding everything right away and just letting the story speak for itself.',
   },
   {
     question: 'Which literary lens or approach influenced your interpretation of literature the most? Why?',
-    answer: 'The moral and ethical lens influenced me the most. It helped me think about right and wrong, responsibility, and the effects of our choices. I saw these ideas clearly in the Ramayana and found that they also connect to making responsible technology. This lens also encouraged me to notice how a character\u2019s decisions affect the people around them.',
+    answer: 'The moral and ethical lens influenced me the most. It helped me think about right and wrong, responsibility, and the effects of our choices. I saw these ideas clearly in the Ramayana and found that they also connect to making responsible technology. This lens also encouraged me to notice how a character\u2019s decisions affect the people around them. I think this lens matters a lot to me because in Computer Science, we are always making choices that can affect real people. Whether it is about data privacy, how an algorithm treats different users, or how accessible a product is, there is always a moral side to what we build. The moral and ethical lens trained me to ask not just \u201Cwhat happens?\u201D but \u201Cis this right?\u201D and \u201Cwho might be affected?\u201D That way of thinking is something I want to carry into my future work as a developer.',
   },
   {
     question: 'What important realizations about life, society, culture, or human nature have you gained?',
-    answer: 'I learned that people and problems are not always simple. Pride, fear, and selfishness can cause harm, while empathy, teamwork, and asking for help can make a difference. I also learned that people\u2019s feelings and experiences should not be ignored. Understanding someone\u2019s perspective takes patience, especially when their choices are different from what I expect.',
+    answer: 'I learned that people and problems are not always simple. Pride, fear, and selfishness can cause harm, while empathy, teamwork, and asking for help can make a difference. I also learned that people\u2019s feelings and experiences should not be ignored. Understanding someone\u2019s perspective takes patience, especially when their choices are different from what I expect. Another thing I realized is that many of the issues in these old stories are still happening today. People still struggle with pride, still face unfair systems, and still have to decide between doing what is easy and doing what is right. Reading these stories made me more aware of how the people around me might be going through their own struggles, even if they do not show it. It also showed me that no one has all the answers, and that is okay. What matters is that we keep trying to understand and to do better.',
   },
   {
     question: 'How can you apply the lessons and values learned from Great Books in your personal, academic, or future professional life?',
-    answer: 'I can be honest, responsible, and open to other people\u2019s ideas. In my studies and future work, I can think about how my choices affect users, ask for help when I need it, and design technology that is fair, useful, and respectful of people. I can put these values into practice by listening to feedback and considering the needs of different people before deciding on a solution.',
+    answer: 'I can be honest, responsible, and open to other people\u2019s ideas. In my studies and future work, I can think about how my choices affect users, ask for help when I need it, and design technology that is fair, useful, and respectful of people. I can put these values into practice by listening to feedback and considering the needs of different people before deciding on a solution. For example, in my senior project about AI-driven flood prediction and evacuation, I need to make sure the system actually helps the people who need it most, not just the ones who are easiest to reach. The stories I read reminded me that good intentions are not enough if the results still leave someone behind. I also want to be the kind of teammate who listens and stays patient, because I saw in stories like the Iliad and the Song of Roland that being skilled means nothing if you cannot work with others. These are things I plan to practice every day, not just in big projects but also in small decisions.',
   },
 ];
 
@@ -674,7 +674,7 @@ function App() {
                 ))}
               </ol>
               <p className="ornament-rule">&#10087;</p>
-              <p className="lede">\u201CThe Lord answered Job out of the whirlwind.\u201D \u2014 Job 38:1</p>
+              <p className="lede">"The Lord answered Job out of the whirlwind." - Job 38:1</p>
               <p className="folio">5</p>
             </>,
             16,

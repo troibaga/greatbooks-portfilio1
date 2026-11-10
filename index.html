@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Literary Journey: A Great Books Digital Portfolio</title>
+<meta name="description" content="A Great Books digital portfolio by Siegfred Troy G. Bagasina — literary analyses, reflections, and lessons from the world's greatest masterpieces.">
+<meta name="author" content="Siegfred Troy G. Bagasina">
+<meta property="og:title" content="My Literary Journey: A Great Books Digital Portfolio">
+<meta property="og:description" content="Literary analyses, reflections, and lessons from the world's greatest masterpieces.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3b2418">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -64,8 +71,10 @@
   [data-theme="candlelight"] .controls button {
     background: rgba(0,0,0,0.45);
   }
-  [data-theme="candlelight"] .leaf .image-slot {
+  [data-theme="candlelight"] .image-slot {
     background: #3a2a1a;
+    border-color: rgba(184,154,94,0.4);
+    outline-color: rgba(184,154,94,0.2);
   }
   [data-theme="candlelight"] .photo-slot {
     border-color: rgba(212,182,122,0.4);
@@ -414,10 +423,11 @@
   .leaf .meta strong { color: var(--ink); font-weight: 500; font-variant: small-caps; letter-spacing: 0.04em; }
 
   /* Image slots with ornate frame & hover zoom */
-  .leaf .image-slot {
+  .image-slot {
     position: relative;
     height: 360px;
-    border: 1px solid var(--rule);
+    max-width: 600px;
+    margin: 1rem auto 1.5rem;
     background: #efe5cc;
     display: block;
     overflow: hidden;
@@ -425,27 +435,49 @@
     font-size: 1.15rem;
     line-height: 1.65;
     font-style: normal;
-    margin: 0 0 1.2rem;
-    box-shadow: inset 0 0 0 3px rgba(201,168,106,0.2);
+    /* Outer frame — double gold border */
+    border: 3px solid #b89a5e;
+    outline: 2px solid rgba(184,154,94,0.45);
+    outline-offset: 4px;
+    box-shadow:
+      0 0 0 7px rgba(59,36,24,0.12),
+      inset 0 0 0 1px rgba(201,168,106,0.25),
+      0 6px 20px rgba(42,31,22,0.25);
   }
-  .leaf .image-slot::before {
+  /* Inner inset line */
+  .image-slot::before {
     content: "";
     position: absolute;
-    inset: 4px;
-    border: 1px solid rgba(201,168,106,0.35);
+    inset: 5px;
+    border: 1px solid rgba(201,168,106,0.4);
     z-index: 2;
     pointer-events: none;
   }
-  .leaf .image-slot img {
+  /* Corner ornaments */
+  .image-slot::after {
+    content: "❧";
+    position: absolute;
+    bottom: 6px;
+    right: 10px;
+    font-family: var(--display);
+    font-size: 0.9rem;
+    color: rgba(201,168,106,0.4);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .image-slot img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
     transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.5s ease;
   }
-  .leaf .image-slot:hover img {
+  .image-slot:hover img {
     transform: scale(1.06);
     filter: saturate(1.1) contrast(1.02);
+  }
+  .leaf .image-slot {
+    /* same frame, inherits from .image-slot */
   }
 
   .leaf .analysis-text { display: flow-root; clear: both; width: 100%; }
@@ -757,12 +789,242 @@
     .keyboard-hint { font-size: 0.75rem; padding: 0.5rem 1rem; }
   }
 
+  /* ============================
+     LOADING SCREEN
+     ============================ */
+  .loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at 30% 40%, #4a2e1e, var(--leather-dark));
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  .loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .loading-content {
+    text-align: center;
+    color: var(--gold);
+    font-family: "IM Fell English SC", Georgia, serif;
+  }
+  .loading-content h2 {
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    color: #ecd9a6;
+    margin: 0 0 1.5rem;
+    font-weight: 400;
+  }
+  @keyframes bookOpen {
+    0% { transform: scaleX(0.7) scaleY(0.9); opacity: 0.4; }
+    50% { transform: scaleX(1.1) scaleY(1.05); opacity: 1; }
+    100% { transform: scaleX(0.7) scaleY(0.9); opacity: 0.4; }
+  }
+  .loading-book {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: bookOpen 1.8s ease-in-out infinite;
+  }
+  .loading-dots {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  @keyframes loadDot {
+    0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+    40% { opacity: 1; transform: scale(1.2); }
+  }
+  .loading-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .loading-dot:nth-child(1) { animation: loadDot 1.4s ease-in-out infinite 0s; }
+  .loading-dot:nth-child(2) { animation: loadDot 1.4s ease-in-out infinite 0.2s; }
+  .loading-dot:nth-child(3) { animation: loadDot 1.4s ease-in-out infinite 0.4s; }
+
+  /* ============================
+     MOBILE HAMBURGER MENU
+     ============================ */
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.3rem;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .menu-toggle:hover { color: var(--gold-light); }
+  .menu-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  @media (max-width: 680px) {
+    .menu-toggle { display: block; }
+    nav.menu ul {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 0;
+      padding: 0.5rem 0 0;
+      border-top: 1px solid rgba(201,168,106,0.2);
+      margin-top: 0.5rem;
+    }
+    nav.menu ul.open {
+      display: flex;
+    }
+    nav.menu ul li {
+      border-bottom: 1px solid rgba(201,168,106,0.1);
+    }
+    nav.menu ul a {
+      display: block;
+      padding: 0.6rem 0.2rem;
+      font-size: 0.9rem;
+    }
+    nav.menu {
+      flex-wrap: wrap;
+    }
+    .menu-header {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+  @media (min-width: 681px) {
+    .menu-header {
+      display: contents;
+    }
+  }
+
+  /* ============================
+     ENHANCED COLOPHON (BACK COVER)
+     ============================ */
+  .colophon-sheet {
+    font-family: var(--caps);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,0.45) 0, rgba(255,255,255,0.08) 14px, transparent 28px),
+      linear-gradient(160deg, #5a3324, #3b2418 60%, #2c1a10) !important;
+    color: var(--gold) !important;
+  }
+  .colophon-sheet::before, .colophon-sheet::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid rgba(201,168,106,0.4);
+  }
+  .colophon-sheet::before { inset: 14px; border-radius: 3px; }
+  .colophon-sheet::after { inset: 20px; border-color: rgba(201,168,106,0.25); border-radius: 2px; }
+  .colophon-inner {
+    max-width: 28em;
+  }
+  .colophon-inner .ornament {
+    font-size: 1.8rem;
+    letter-spacing: 0.6em;
+    margin: 0 0 1.5rem;
+    color: var(--gold);
+  }
+  .colophon-inner h3 {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    margin: 0 0 0.3rem;
+    font-weight: 400;
+  }
+  .colophon-inner .colophon-subtitle {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 1rem;
+    color: #d8c08a;
+    margin: 0 0 2rem;
+    line-height: 1.5;
+  }
+  .colophon-inner .colophon-meta {
+    font-family: var(--caps);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: rgba(201,168,106,0.7);
+    line-height: 2;
+  }
+  .colophon-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+    margin: 1.5rem auto;
+    border: none;
+  }
+  .colophon-inner .colophon-year {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-top: 1rem;
+    letter-spacing: 0.2em;
+  }
+
+  /* ============================
+     INTERESTS / SKILLS TAGS
+     ============================ */
+  .interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.6rem 0 1.2rem;
+    list-style: none;
+    padding: 0;
+  }
+  .interest-tag {
+    font-family: var(--caps);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--oxblood);
+    background: rgba(201,168,106,0.12);
+    border: 1px solid rgba(201,168,106,0.35);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .interest-tag:hover {
+    background: rgba(201,168,106,0.22);
+    transform: translateY(-1px);
+  }
+
+  /* ============================
+     SECTION DIVIDER ORNAMENT
+     ============================ */
+  .section-ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 0.5em;
+    margin: 1.5rem 0;
+    opacity: 0.6;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .sheet { transition: none; }
     .sheet.active-page > * { animation: none; }
     .dropcap::first-letter { animation: none; }
     .particle { animation: none; display: none; }
     .reading-progress { transition: none; }
+    .loading-book { animation: none; }
+    .loading-dot { animation: none; opacity: 1; }
+    .loading-screen { transition: none; }
   }
 </style>
 </head>
