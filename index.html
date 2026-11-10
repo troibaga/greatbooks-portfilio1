@@ -658,20 +658,14 @@
     z-index: 5;
     margin: 2rem auto 0;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
     font-family: var(--caps);
     color: var(--gold);
     font-size: 0.9rem;
     letter-spacing: 0.05em;
-  }
-  .controls-row {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
   }
   .controls button {
     background: none;
@@ -690,40 +684,6 @@
   .controls button:disabled { opacity: 0.35; cursor: default; }
   .controls button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .controls #pageInfo { min-width: 6em; text-align: center; }
-
-  /* Page Dots */
-  .page-dots {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    max-width: 500px;
-  }
-  .page-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: 1px solid rgba(201,168,106,0.5);
-    background: transparent;
-    cursor: pointer;
-    padding: 0;
-    transition: all 0.25s ease;
-  }
-  .page-dot:hover {
-    background: rgba(201,168,106,0.4);
-    transform: scale(1.3);
-  }
-  .page-dot.active {
-    background: var(--gold);
-    border-color: var(--gold);
-    transform: scale(1.2);
-    box-shadow: 0 0 6px rgba(201,168,106,0.4);
-  }
-  .page-dot:focus-visible {
-    outline: 2px solid var(--gold-light);
-    outline-offset: 2px;
-  }
 
   /* ============================
      BACK TO TOP
@@ -781,8 +741,6 @@
     .leaf h3 { font-size: 1.5rem; }
     .controls { gap: 0.8rem; }
     .controls button { padding: 0.5rem 0.9rem; }
-    .page-dots { gap: 4px; }
-    .page-dot { width: 6px; height: 6px; }
     .theme-toggle { width: 40px; height: 40px; font-size: 1.1rem; bottom: 1rem; right: 1rem; }
     .back-to-top { width: 36px; height: 36px; font-size: 0.95rem; bottom: 4rem; left: 1rem; }
     .pull-quote { padding: 1rem 1rem 1rem 2rem; font-size: 1.05rem; }
